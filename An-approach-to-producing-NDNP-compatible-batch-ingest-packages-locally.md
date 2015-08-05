@@ -49,3 +49,45 @@ The first thing we do once the directory structure has been established is renam
 
 >**Note:** This may seem like an extraneous step, or something that can be rolled into another part of the process, but keeping this step separate is actually very useful: this is the first time we try to automate anything using the spreadsheet data as a base, and most things that have the potential to cause headaches later in the process will become apparent during this step (when it’s much easier to troubleshoot). 
 
+### Reformatting ABBYY ALTO
+
+The ALTO that Recognition Server 3.5 spits out has some issues:
++ it uses a different measurement unit than the one specified by the NDNP guidelines;  
++ it uses a different namespace than the one specified by the NDNP guidelines;
++ it contains a large amount of data not required by NDNP specifications
+
+The “reformatALTO” script is a Windows batch (.bat) file that requires access to [Saxon](http://sourceforge.net/projects/saxon/files/) and [Find and Replace Text](http://fart-it.sourceforge.net/) to run. It makes use of an XSLT stylesheet, “[abbyyalto_to_ndnpalto.xsl](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/lib/abbyyalto_to_ndnpalto.xsl).”
+
+[reformatALTO.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/reformatALTO.bat)
+
+>**Note:** for both the reformatALTO and processFiles script (discussed below), the dependencies are packaged together in a “lib” directory so that dropping a copy of the whole package into the batch we're working is all we need to do. 
+
+### Converting Spreadsheet Data to XML
+
+Both Excel and Google Sheets have means of exporting to XML, and there are free online tools and command line utilities to do the same. We want to end up with a basic, valid XML document containing a record for each row in the spreadsheet. Cell data should be wrapped in an element whose name reflects that of the corresponding column header. We use Oxygen XML Editor widely, so its “Import to XML” function is our tool of choice.  
+
+Elements reflecting a standard column header are important; the XSLT used by the processFiles script (discussed below) assumes that elements are named after the column headers. 
+
+Once the spreadsheet XML is saved into the “data” directory alongside the derivative files, we can run the Process Files script.
+
+### Processing Files
+
+The “process files” script is a Windows batch (.bat) file. It requires access to [Saxon](http://sourceforge.net/projects/saxon/files/) and [PDFTK](https://www.pdflabs.com/tools/pdftk-server/) to run, and makes use of three XSLT files to transform the batch spreadsheet XML into:
+
++ Temporary scripts that make directories, move files, and rename them ([mkdirMove.xsl](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/lib/mkdirMove.xsl))
++ Issue-level METS ([makeMETS.xsl](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/lib/makeMETS.xsl))
++ A batch-level catalog file ([makeBatchXML.xsl](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/lib/makeBatchXML.xsl)).
+
+Here’s a rundown of what processFiles.bat does:
+
++ Creates issue-level folders within the “data” directory
++ Moves files into their issue-level folders
++ Renames files inside issue-level folders (000N.*) 
++ Gleans image dimensions from image files for use in METS technical metadata
++ Generates issue-level METS files inside issue folders
++ Generates issue-level PDFs (‘all.pdf’) inside issue folders* 
++ Generates batch-level catalog files (batch_1.xml)
+
+[processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
+
+>*Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer it as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
