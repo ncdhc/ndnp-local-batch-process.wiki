@@ -51,5 +51,5 @@ Here’s a quick rundown of the steps we’ll follow during processing:
 
 The first thing we do once the directory structure has been established is rename the files (often arbitrarily named in sequence by the scanning software) to the corresponding Frame ID in the spreadsheet. We do this by building a list of rename commands in the spreadsheet itself using the “Digital_Filename” and “Frame_ID” columns. 
 
->**Note:** This may seem like an extraneous step, or something that can be rolled into another part of the process, but keeping this step separate is actually very useful: this is the first time anything we try to automate anything using the spreadsheet data as a base, and most things that have the potential to cause headaches later in the process will become apparent during this step (when it’s much easier to troubleshoot). 
+>**Note:** This may seem like an extraneous step, or something that can be rolled into another part of the process, but keeping this step separate is actually very useful: this is the first time we try to automate anything using the spreadsheet data as a base, and most things that have the potential to cause headaches later in the process will become apparent during this step (when it’s much easier to troubleshoot). 
 
