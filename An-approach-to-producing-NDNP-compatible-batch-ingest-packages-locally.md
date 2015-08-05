@@ -58,7 +58,7 @@ The ALTO that Recognition Server 3.5 spits out has some issues:
 
 The “reformatALTO” script is a Windows batch (.bat) file that requires access to [Saxon](http://sourceforge.net/projects/saxon/files/) and [Find and Replace Text](http://fart-it.sourceforge.net/) to run. It makes use of an XSLT stylesheet, “[abbyyalto_to_ndnpalto.xsl](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/lib/abbyyalto_to_ndnpalto.xsl).”
 
-[reformatALTO.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/reformatALTO.bat)
+####[reformatALTO.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/reformatALTO.bat)
 
 >**Note:** for both the reformatALTO and processFiles script (discussed below), the dependencies are packaged together in a “lib” directory so that dropping a copy of the whole package into the batch we're working is all we need to do. 
 
@@ -85,9 +85,9 @@ Here’s a rundown of what processFiles.bat does:
 + Renames files inside issue-level folders (000N.*) 
 + Gleans image dimensions from image files for use in METS technical metadata
 + Generates issue-level METS files inside issue folders
-+ Generates issue-level PDFs (‘all.pdf’) inside issue folders* 
++ Generates issue-level PDFs (‘all.pdf’) inside issue folders (see note below) 
 + Generates batch-level catalog files (batch_1.xml)
 
-[processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
+####[processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
 
->*Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer it as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
+>**Note:** Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer it as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
