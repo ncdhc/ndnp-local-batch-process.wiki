@@ -66,7 +66,7 @@ The “reformatALTO” script is a Windows batch (.bat) file that requires acces
 
 ### Converting Spreadsheet Data to XML
 
-Both Excel and Google Sheets have means of exporting to XML, and there are free online tools and command line utilities to do the same. We want to end up with a basic, valid XML document containing a record for each row in the spreadsheet. Cell data should be wrapped in an element whose name reflects that of the corresponding column header. We use Oxygen XML Editor widely, so its “Import to XML” function is our tool of choice.  
+Both Excel and Google Sheets have means of exporting to XML, and there are free online tools and command line utilities to do the same. We want to end up with a basic, valid XML document containing a record for each row in the spreadsheet. Cell data should be wrapped in an element whose name reflects that of the corresponding column header. We use [Oxygen XML Editor](http://www.oxygenxml.com/) widely, so its “Import to XML” function is our tool of choice.  
 
 Elements reflecting a standard column header are important; the XSLT used by the processFiles script (discussed below) assumes that elements are named after the column headers. 
 
@@ -92,7 +92,7 @@ Here’s a rundown of what processFiles.bat does:
 
 &#9654; [processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
 
->**Note:** Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
+>**Note:** Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer it as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
 
 ### Removing TIFFs
 
