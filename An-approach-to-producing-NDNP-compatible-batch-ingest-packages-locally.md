@@ -1,5 +1,3 @@
-# An approach to producing NDNP-compatible batch ingest packages locally
-
 Stephanie Williams  
 North Carolina Digital Heritage Center  
 August 2015
