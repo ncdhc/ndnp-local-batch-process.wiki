@@ -90,7 +90,7 @@ Here’s a rundown of what processFiles.bat does:
 + Generates issue-level PDFs (‘all.pdf’) inside issue folders (see note below) 
 + Generates batch-level catalog files (batch_1.xml)
 
-[processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
+&#9654; [processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
 
 >**Note:** Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer it as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
 
