@@ -60,7 +60,7 @@ The ALTO that Recognition Server 3.5 spits out has some issues:
 
 The “reformatALTO” script is a Windows batch (.bat) file that requires access to [Saxon](http://sourceforge.net/projects/saxon/files/) and [Find and Replace Text](http://fart-it.sourceforge.net/) to run. It makes use of an XSLT stylesheet, “[abbyyalto_to_ndnpalto.xsl](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/lib/abbyyalto_to_ndnpalto.xsl).”
 
-[reformatALTO.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/reformatALTO.bat)
+&#9654; [reformatALTO.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/reformatALTO.bat)
 
 >**Note:** for both the reformatALTO and processFiles script (discussed below), the dependencies are packaged together in a “lib” directory so that dropping a copy of the whole package into the batch we're working is all we need to do. 
 
