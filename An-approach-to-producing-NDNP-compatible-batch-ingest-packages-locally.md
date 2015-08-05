@@ -1,8 +1,8 @@
-> **Disclaimer:** This is a convoluted process that’s very dependent on a specific environment and set of resources. This approach is presented here, as-is, in the hopes that might at least help inform others' development efforts.
+> **Disclaimer:** This is a convoluted process that’s very dependent on a specific environment and set of resources. This approach is presented here, as-is, in the hopes that it might at least help inform others' development efforts.
 
 ## Introduction
 
-The [National Digital Newspaper Program](http://www.loc.gov/ndnp/) (NDNP) maintains a set of standards governing the creation of digitized newspaper batch packages; these provide structure and description to a set of digitized newspaper files and is fairly widely supported. Batches created according to NDNP standards can be ingested into a variety of applications intended to store, index and display digitized newspaper content, including [Chronam](https://github.com/LibraryOfCongress/chronam), [CONTENTdm](http://www.contentdm.org/), and [Veridian](http://www.veridiansoftware.com/).
+The [National Digital Newspaper Program](http://www.loc.gov/ndnp/) (NDNP) maintains a set of standards governing the creation of digitized newspaper batch packages; these provide structure and description to a set of digitized newspaper files and are fairly widely supported. Beyond participating in the NDNP program itself, batches created according to NDNP standards can be ingested into a variety of applications intended to store, index and display digitized newspaper content, including [Chronam](https://github.com/LibraryOfCongress/chronam), [CONTENTdm](http://www.contentdm.org/), and [Veridian](http://www.veridiansoftware.com/).
 
 At this time, it’s possible to receive NDNP batch packages as a deliverable from digitization service vendors for around .45 cents/page. For many newspaper or newspaper-like materials, this is either too costly or otherwise unfeasible--some materials cannot be shipped to vendors for digitization, or cannot be out of circulation for as long as outsourced digitization requires. 
 
@@ -18,7 +18,7 @@ The bulk of the description process traditionally takes place after scanning, bu
 
 ## Description and Derivative Generation
 
-A spreadsheet (Excel or Google Sheets) is created, and either edited by hand to describe each page/frame of the batch, or populated with data exported from our ‘Scanning Assistant.’  We use a standard template to create newspaper spreadsheets ([view the sample batch spreadsheet here](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/sample_batch_spreadsheet/sample_batch_spreadsheet.xlsx)). Using the template is hugely important, because consistently-named column headings is a large part of what makes automation possible later on. Template formulas also help generate much of the spreadsheet data. 
+A spreadsheet (Excel or Google Sheets) is created and then edited by hand to describe each page/frame of the batch. Data exported from the 'Scanning Assistant' facilitates this process. We use a standardized template to create newspaper spreadsheets ([view the sample batch spreadsheet here](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/sample_batch_spreadsheet/sample_batch_spreadsheet.xlsx)). Using the template is hugely important, because consistently-named column headings is a large part of what makes automation possible later on. Template formulas also help generate much of the spreadsheet data. 
 
 A batch now exists as a folder of TIFFs with arbitrary names (often assigned by the scanner’s software).  To generate NDNP-compatible derivatives, we send this batch folder to [ABBYY Recognition Server](http://www.abbyy.com/recognition-server/) 3.5 for processing via a predefined “recipe.” When it’s done we have a batch directory containing four versions of each page: a TIFF, a JPEG2000, a PDF, and an OCR XML file in “ABBYY ALTO” format.
 
@@ -62,7 +62,7 @@ The “reformatALTO” script is a Windows batch (.bat) file that requires acces
 
 &#9654; [reformatALTO.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/reformatALTO.bat)
 
->**Note:** for both the reformatALTO and processFiles script (discussed below), the dependencies are packaged together in a “lib” directory so that dropping a copy of the whole package into the batch we're working is all we need to do. 
+>**Note:** for both the reformatALTO and processFiles script (discussed below), the dependencies are packaged together in a “lib” directory so that dropping a copy of the whole package into the batch we're working on is all we need to do. 
 
 ### Converting Spreadsheet Data to XML
 
@@ -92,7 +92,7 @@ Here’s a rundown of what processFiles.bat does:
 
 &#9654; [processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
 
->**Note:** Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer it as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
+>**Note:** Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
 
 ### Removing TIFFs
 
