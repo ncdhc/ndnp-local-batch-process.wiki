@@ -12,7 +12,7 @@ To address the problems posed by these materials, the North Carolina Digital Her
 
 The North Carolina Digital Heritage Center has historically scanned materials into TIFF format, according to [NDNP guidelines](http://www.loc.gov/ndnp/guidelines/NDNP_201517TechNotes.pdf).  Exceptions are made for materials printed in color (NDNP guidelines stipulate grayscale). 
 
-The bulk of the description process traditionally takes place after scanning, but we have had some success with a homegrown mobile ‘Scanning Assitant’ tool intended to aid in the generation of page-level metadata at the time of scanning (see below).
+The bulk of the description process traditionally takes place after scanning, but we have had some success with a homegrown mobile ‘Scanning Assistant’ tool intended to aid in the generation of page-level metadata at the time of scanning (see below).
 
 ![Newspaper Scanning Assistant](http://www.digitalnc.org/wp-content/uploads/2015/08/scanningassistant.png)
 
