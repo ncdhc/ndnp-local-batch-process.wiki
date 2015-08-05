@@ -1,7 +1,3 @@
-Stephanie Williams  
-North Carolina Digital Heritage Center  
-August 2015
-
 > **Disclaimer:** This is a convoluted process that’s very dependent on a specific environment and set of resources. This approach is presented here, as-is, in the hopes that might help inform others' development efforts.
 
 ## Introduction
