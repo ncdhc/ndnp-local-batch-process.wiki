@@ -58,7 +58,7 @@ The ALTO that Recognition Server 3.5 spits out has some issues:
 
 The “reformatALTO” script is a Windows batch (.bat) file that requires access to [Saxon](http://sourceforge.net/projects/saxon/files/) and [Find and Replace Text](http://fart-it.sourceforge.net/) to run. It makes use of an XSLT stylesheet, “[abbyyalto_to_ndnpalto.xsl](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/lib/abbyyalto_to_ndnpalto.xsl).”
 
-####[reformatALTO.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/reformatALTO.bat)
+[reformatALTO.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/reformatALTO.bat)
 
 >**Note:** for both the reformatALTO and processFiles script (discussed below), the dependencies are packaged together in a “lib” directory so that dropping a copy of the whole package into the batch we're working is all we need to do. 
 
@@ -88,6 +88,46 @@ Here’s a rundown of what processFiles.bat does:
 + Generates issue-level PDFs (‘all.pdf’) inside issue folders (see note below) 
 + Generates batch-level catalog files (batch_1.xml)
 
-####[processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
+[processFiles.bat in the repository](https://github.com/ncdhc/ndnp-local-batch-process/blob/master/processFiles.bat)
 
 >**Note:** Issue-level PDF files are not NDNP-specified. We used to create these because if it was present in the batch directory CONTENTdm would offer it as a download option. We no longer use CONTENTdm for newspapers, but we didn’t stop doing this--they’ve been useful for QC, and one day we’ll let people download them from our current interface.
+
+### Removing TIFFs
+
+The North Carolina Digital Heritage Center recently decided not to retain TIFFs in newspaper batches so that they’re easier to manage.  This represents a departure from the NDNP specification, but one that’s still compatible with at least a few of the applications designed to ingest NDNP batches. 
+
+The “remove TIFFs” script is a Windows batch (.bat) file. It requires access to [Find and Replace Text](http://fart-it.sourceforge.net/) to run. It accomplishes two tasks: deleting TIFF files from issue folders, and changing the METS to designate the JPEG2000 file as the ??????.
+
+This will likely become part of the processFiles script in the future. As the decision is fairly new and we still want to allow ourselves the option of producing batches with TIFFs, it’s still a separate step.
+
+### Finishing Up
+
+After deleting the batch spreadsheet XML, the “lib” directory, and the batch scripts from the workspace, we should be left with a batch directory that’s ready for ingest/preservation:
+
+    \---MyBatch Workspace
+        |   
+        | mybatch.xlsx
+        |
+        \---batch_orgcode_mybatch_verNN
+            |
+            \---data
+                  |
+                  | batch_1.xml
+                  |
+                  \---[issue folders]
+                      | 
+                      | [page image derivatives]
+                      | all.pdf
+                      | issuefolder_1.xml
+
+>**Note:** We preserve the original metadata spreadsheet alongside the batch packages. If changes need to be made we make them in the spreadsheet, convert it to XML again, and regenerate the METS using “regenerateMETS.bat,” which is just a copy of the processFiles script that has been stripped of everything except the batch-spreadsheet-to-METS transformation and the catalog file generation.
+
+## Conclusion
+
+As convoluted as this process is, it's worked quickly and well for (to date) 450+ batches and around 50,000 issues. If there's an advantage to multiple steps and separate scripts, it's troubleshooting; it's fairly clear when something has gone wrong before it results in data loss. 
+
+Please feel free to contact us with questions. 
+
+Compiled August 2015 by Stephanie Williams (sadamson@email.unc.edu)
+North Carolina Digital Heritage Center (http://www.digitalnc.org)
+North Carolina Newspapers, powered by Chronam (http://newspapers.digitalnc.org)
