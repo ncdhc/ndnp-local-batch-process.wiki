@@ -128,6 +128,6 @@ As convoluted as this process is, it's worked quickly and well for (to date) 450
 
 Please feel free to contact us with questions. 
 
-Compiled August 2015 by Stephanie Williams (sadamson@email.unc.edu)
-North Carolina Digital Heritage Center (http://www.digitalnc.org)
+Compiled August 2015 by Stephanie Williams (sadamson@email.unc.edu)  
+North Carolina Digital Heritage Center (http://www.digitalnc.org)  
 North Carolina Newspapers, powered by Chronam (http://newspapers.digitalnc.org)
