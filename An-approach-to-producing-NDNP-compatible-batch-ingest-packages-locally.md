@@ -1,4 +1,4 @@
-> **Disclaimer:** This is a convoluted process that’s very dependent on a specific environment and set of resources. This approach is presented here, as-is, in the hopes that might help inform others' development efforts.
+> **Disclaimer:** This is a convoluted process that’s very dependent on a specific environment and set of resources. This approach is presented here, as-is, in the hopes that might at least help inform others' development efforts.
 
 ## Introduction
 
