@@ -96,7 +96,7 @@ Here’s a rundown of what processFiles.bat does:
 
 The North Carolina Digital Heritage Center recently decided not to retain TIFFs in newspaper batches so that they’re easier to manage.  This represents a departure from the NDNP specification, but one that’s still compatible with at least a few of the applications designed to ingest NDNP batches. 
 
-The “remove TIFFs” script is a Windows batch (.bat) file. It requires access to [Find and Replace Text](http://fart-it.sourceforge.net/) to run. It accomplishes two tasks: deleting TIFF files from issue folders, and changing the METS to designate the JPEG2000 file as the ??????.
+The “remove TIFFs” script is a Windows batch (.bat) file. It requires access to [Find and Replace Text](http://fart-it.sourceforge.net/) to run. It accomplishes two tasks: deleting TIFF files from issue folders, and changing the METS to designate the JPEG2000 file as each page's "master file" in the fileSec.
 
 This will likely become part of the processFiles script in the future. As the decision is fairly new and we still want to allow ourselves the option of producing batches with TIFFs, it’s still a separate step.
 
